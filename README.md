@@ -1,4 +1,4 @@
-# database-system-v2
+
 # Esports Database System (v2)
 
 A Flask + SQLite web app for managing esports players, teams, and tournaments. It has an admin dashboard, a public player sign-up page, and a read-only database viewer.
