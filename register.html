@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Register · e-sports</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+<div class="login">
+    <section class="login-hero">
+        <div class="hero-brand">e-sports</div>
+        <h1>Join the roster.</h1>
+        <p>Register as a player and your team will show up in the database straight away.</p>
+    </section>
+
+    <section class="login-panel">
+        <form method="post" class="login-form register-form">
+            <h2>Register as a player</h2>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <div class="flash flash-{{ category }}" role="alert">{{ message }}</div>
+                {% endfor %}
+            {% endwith %}
+
+            <label for="gamer_tag">Gamer tag</label>
+            <input id="gamer_tag" name="gamer_tag" value="{{ form.get('gamer_tag', '') }}" placeholder="TenZ" required autofocus>
+
+            <label for="real_name">Real name</label>
+            <input id="real_name" name="real_name" value="{{ form.get('real_name', '') }}" placeholder="Tyson Ngo" required>
+
+            <div class="two-col">
+                <div>
+                    <label for="age">Age</label>
+                    <input id="age" name="age" type="number" min="10" max="60" value="{{ form.get('age', '') }}" required>
+                </div>
+                <div>
+                    <label for="role">Role</label>
+                    <input id="role" name="role" list="roles" value="{{ form.get('role', '') }}" placeholder="Duelist" required>
+                    <datalist id="roles">{% for r in role_options %}<option value="{{ r.ROLE }}">{% endfor %}</datalist>
+                </div>
+            </div>
+
+            <label for="team_name">Team name</label>
+            <input id="team_name" name="team_name" list="teams" value="{{ form.get('team_name', '') }}" placeholder="Pick one or type a new team" required>
+            <datalist id="teams">{% for t in team_options %}<option value="{{ t.TEAM_NAME }}">{% endfor %}</datalist>
+
+            <div class="two-col">
+                <div>
+                    <label for="game">Game</label>
+                    <input id="game" name="game" list="games" value="{{ form.get('game', '') }}" placeholder="Valorant" required>
+                    <datalist id="games">{% for g in game_options %}<option value="{{ g.GAME }}">{% endfor %}</datalist>
+                </div>
+                <div>
+                    <label for="country">Team country</label>
+                    <input id="country" name="country" value="{{ form.get('country', '') }}" placeholder="New teams only">
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">Register</button>
+            <p class="alt-link">Admin? <a href="{{ url_for('login') }}">Log in</a></p>
+        </form>
+    </section>
+</div>
+</body>
+</html>

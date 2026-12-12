@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Database{% endblock %}
+
+{% block content %}
+<header class="page-head">
+    <div>
+        <h1>Database</h1>
+        <p>Everything stored in esports.db, exactly as saved. This view is read-only.</p>
+    </div>
+</header>
+
+<div class="db-layout">
+    <aside class="db-side">
+        <div class="db-file">
+            <b>esports.db</b>
+            <small>{{ tables|length }} tables · {{ total_rows }} rows</small>
+        </div>
+        <nav class="db-list">
+            {% for t in tables %}
+            <a href="{{ url_for('database', table=t.name) }}" class="{{ 'active' if t.name == selected }}">
+                <span>{{ t.name }}</span><em>{{ t.rows }} rows</em>
+            </a>
+            {% endfor %}
+        </nav>
+    </aside>
+
+    <section>
+        <input class="search" type="search" data-search placeholder="Search {{ selected }}" aria-label="Search {{ selected }}">
+
+        <div class="table-wrap">
+            <table class="db-table">
+                <thead>
+                    <tr>{% for col in columns %}<th>{{ col }}</th>{% endfor %}</tr>
+                </thead>
+                <tbody>
+                    {% for row in rows %}
+                    <tr data-row>
+                        {% for value in row %}
+                        <td>{% if value is none %}<span class="db-null">NULL</span>{% else %}{{ value }}{% endif %}</td>
+                        {% endfor %}
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="{{ columns|length or 1 }}" class="empty">This table has no rows.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            <p id="no-results" class="empty" hidden>No rows match that search.</p>
+        </div>
+        <p class="db-count">{{ rows|length }} rows in {{ selected }}</p>
+    </section>
+</div>
+{% endblock %}
