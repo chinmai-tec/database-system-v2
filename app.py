@@ -265,20 +265,6 @@ def add_player():
     return render_template("add_player.html", form=form, **form_options(db))
 
 
-@app.route("/register", methods=["GET", "POST"])
-def register():
-    """Public sign-up: players can register themselves without logging in."""
-    db = get_db()
-    form = request.form if request.method == "POST" else {}
-
-    if request.method == "POST":
-        ok, message = save_player(db, form)
-        if ok:
-            flash(f"You're registered! {message}", "success")
-            return redirect(url_for("login"))
-        flash(message, "error")
-
-    return render_template("register.html", form=form, **form_options(db))
 
 
 # ---------- delete ----------
